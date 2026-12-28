@@ -1,8 +1,17 @@
 public class Upgrade {
-    private String name;
-    private String description;
-    private int level;
-    private double basePrice;
-    private double production;
+    String name;
+    String description;
+    String story;
+    int level;
+    double basePrice;
+    double production;
 
-    public Upgrade
+    public Upgrade(String name, String description, String story, int level, double basePrice, double production){
+        this.name = name;
+        this.description = description;
+        this.story = story;
+        this.level = level;
+        this.basePrice = basePrice;
+        this.production = production;
+    }
+}
