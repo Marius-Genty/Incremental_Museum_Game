@@ -35,4 +35,15 @@ public class Engine{
         return total;
     }
 
+    public static boolean isInventoryEmpty(Player p){
+        int i = 0;
+        while(i<p.inventory.length){
+            if(p.inventory[i]!=null){
+                return false;
+            }
+            i+=1;
+        }
+        return true;
+    }
+
 }
