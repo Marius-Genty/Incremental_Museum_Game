@@ -7,7 +7,7 @@ public class Engine{
     public static final double REBIRTH_GROWTH = 10.0;
     public static final double REBIRTH_BONUS = 0.5;
 
-    Player createPlayer(Upgrade[] upgrades){
+    public static Player createPlayer(Upgrade[] upgrades){
         Player player = new Player();
         player.upgrades = upgrades;
         player.inventory = new Card[3];
@@ -17,4 +17,20 @@ public class Engine{
         player.lastUpdateTime = System.currentTimeMillis();
         return player;
     }
+
+    public static int countWaterLilies(Player p){
+        int total = 0;
+        for(int i = 0; i<p.inventory.length;i++){
+            Card card = p.inventory[i];
+            if(card!=null && card.effect.equals(Card.EFFECT_WATER_LILIES)){
+                total +=1;
+        }
+        for(int i = 0; i<p.gallery.length;i++){
+            Card card = p.gallery[i];
+            if(card!=null&&card.effect.equals(Card.EFFECT_WATER_LILIES)){
+                total+=1;
+        }
+        return total;
+    }
+
 }
