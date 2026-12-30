@@ -24,11 +24,13 @@ public class Engine{
             Card card = p.inventory[i];
             if(card!=null && card.effect.equals(Card.EFFECT_WATER_LILIES)){
                 total +=1;
+            }
         }
         for(int i = 0; i<p.gallery.length;i++){
             Card card = p.gallery[i];
             if(card!=null&&card.effect.equals(Card.EFFECT_WATER_LILIES)){
                 total+=1;
+            }
         }
         return total;
     }
