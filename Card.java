@@ -1,4 +1,16 @@
 public class Card{
+    public static final String EFFECT_THOUGHTS = "THOUGHTS";
+    public static final String EFFECT_TIME = "TIME";
+    public static final String EFFECT_GOLD = "GOLD";
+    public static final String EFFECT_PRICE = "PRICE";
+    public static final String EFFECT_WATER_LILIES = "WATER_LILIES";
+    public static final String EFFECT_NO_ARTWORK = "NO_ARTWORK";
+    public static final String EFFECT_NONE = "NONE";
+
+
+
+
+
     public String name;
     public String author;
     public String description;
