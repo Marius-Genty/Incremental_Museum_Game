@@ -18,6 +18,13 @@ public class Engine{
         return -1;
     }
 
+    public static boolean validIndex(Object[] array, int index){
+        if(index>array.length-1) || index<0){
+            return false;
+        }
+        return true;
+    }
+
 
 
 // ------------------
@@ -157,5 +164,4 @@ public class Engine{
         p.gold -= card.price;
         return true;
     }
-
 }
