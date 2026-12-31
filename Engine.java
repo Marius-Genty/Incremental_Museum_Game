@@ -63,4 +63,11 @@ public class Engine{
         return result;
     }
 
+    public static double thoughtPerReflection(Player p){
+        return REFLECTION_INTERVAL * multiplier(p, "EFFECT_TIME");
+    }
+
+
+
+
 }
