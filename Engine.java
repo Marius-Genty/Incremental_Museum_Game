@@ -46,4 +46,21 @@ public class Engine{
         return true;
     }
 
+    public static double multiplier(Player p, String target){
+        double result = 1.0;
+        for(int i=0;i<p.inventory.length;i++){
+            Card card = p.inventory[i];
+            if(card!=null && card.effect.equals(target)){
+                result=result*card.value;
+            }
+        }
+        for(int i=0;i<p.character.length;i++){
+            Card card = p.character[i];
+            if(card!=null & card.effect.equals(target)){
+                result=result*card.value;
+            }
+        }
+        return result;
+    }
+
 }
