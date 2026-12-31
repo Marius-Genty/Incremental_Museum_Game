@@ -89,4 +89,16 @@ public class Engine{
         return Math.round(upgrade.basePrice * Math.pow(PRICE_GROWTH,upgrade.level*multiplier(p,Card.EFFECT_PRICE)));
     }
 
+    public static boolean buyUpgrade(Player p, int index){
+        if(index<p.upgrades.length-1
+        && index>=0
+        && p.thoughts >= upgradePrice(p, index)){
+           p.thoughts -= upgradePrice(p, index);
+           p.upgrades[index].level += 1;
+           return true;
+        }
+        return false;
+
+    }
+
 }
