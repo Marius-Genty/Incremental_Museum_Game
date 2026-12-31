@@ -123,6 +123,8 @@ public class Engine{
         p.lastUpdateTime = now;
     }
 
+//Cards
+
     public static boolean addCard(Player p, Card card){
         int index;
         if(card.isCharacter){
@@ -131,6 +133,8 @@ public class Engine{
                 return false;
             }
             p.pantheon[index] = card;
+            p.pantheonCount += 1;
+            card.owned = true;
             return true;
         }
         index = findFirstEmptyIndex(p.gallery);
@@ -138,9 +142,20 @@ public class Engine{
             return false;
         }
         p.gallery[index] = card;
+        p.galleryCount += 1;
+        card.owned = true;
         return true;
     }
 
-
+    public static boolean buyCard(Player p, Card card){
+        if(card.owned || p.gold < card.price){
+            return false;
+        }
+        if(!(addCard(p,card))){
+            return false;
+        }
+        p.gold -= card.price;
+        return true;
+    }
 
 }
