@@ -80,6 +80,8 @@ public class Engine{
         return (double) thoughtPerSecond(p)/interval(p);
     }
 
-
+    public static double goldPerThought(Player p){
+        return BASE_GOLD_PER_THOUGHT*multiplier(p, Card.EFFECT_GOLD);
+    }
 
 }
