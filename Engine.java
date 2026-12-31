@@ -7,6 +7,21 @@ public class Engine{
     public static final double REBIRTH_GROWTH = 10.0;
     public static final double REBIRTH_BONUS = 0.5;
 
+// GENERAL FUNCTIONS
+
+    public static int findFirstEmptyIndex(Object[] array){
+        for(int i=0; i<array.length; i++){
+            if (array[i] == null) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+
+
+// ------------------
+
     public static Player createPlayer(Upgrade[] upgrades){
         Player player = new Player();
         player.upgrades = upgrades;
@@ -106,6 +121,24 @@ public class Engine{
         p.thoughts += gain;
         p.gold += gain*goldPerThought(p)+seconds*GOLD_PER_GALLERY_WORK*p.galleryCount;
         p.lastUpdateTime = now;
+    }
+
+    public static boolean addCard(Player p, Card card){
+        int index;
+        if(card.isCharacter){
+            index = findFirstEmptyIndex(p.pantheon);
+            if(index < 0){
+                return false;
+            }
+            p.pantheon[index] = card;
+            return true;
+        }
+        index = findFirstEmptyIndex(p.gallery);
+        if(index<0){
+            return false;
+        }
+        p.gallery[index] = card;
+        return true;
     }
 
 
