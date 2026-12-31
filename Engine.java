@@ -76,5 +76,10 @@ public class Engine{
 
     }
 
+    public static double thoughtPerSecond(Player p){
+        return (double) thoughtPerSecond(p)/interval(p);
+    }
+
+
 
 }
