@@ -84,4 +84,9 @@ public class Engine{
         return BASE_GOLD_PER_THOUGHT*multiplier(p, Card.EFFECT_GOLD);
     }
 
+    public static double upgradePrice(Player p, int index){
+        Upgrade upgrade = p.upgrades[index];
+        return Math.round(upgrade.basePrice * Math.pow(PRICE_GROWTH,upgrade.level*multiplier(p,Card.EFFECT_PRICE)));
+    }
+
 }
