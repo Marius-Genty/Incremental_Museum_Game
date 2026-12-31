@@ -98,7 +98,16 @@ public class Engine{
            return true;
         }
         return false;
-
     }
+
+    public static void update(Player p, long now){
+        long seconds = now-p.lastUpdateTime;
+        double gain  = seconds*thoughtPerSecond(p);
+        p.thoughts += gain;
+        p.gold += gain*goldPerThought(p)+seconds*GOLD_PER_GALLERY_WORK*p.galleryCount;
+        p.lastUpdateTime = now;
+    }
+
+
 
 }
