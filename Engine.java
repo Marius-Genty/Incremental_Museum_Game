@@ -64,10 +64,17 @@ public class Engine{
     }
 
     public static double thoughtPerReflection(Player p){
-        return REFLECTION_INTERVAL * multiplier(p, "EFFECT_TIME");
+        return REFLECTION_INTERVAL * multiplier(p,Card.EFFECT_THOUGHTS);
     }
 
+    public static double interval(Player p){
+        double result = REFLECTION_INTERVAL * multiplier(p,Card.EFFECT_TIME);
+        for(int i = 0;i<p.upgrades.length;i++){
+            result = result * p.upgrades[i].timeFactor;
+        }
+        return result;
 
+    }
 
 
 }
