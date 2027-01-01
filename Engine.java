@@ -7,7 +7,7 @@ public class Engine{
     public static final double REBIRTH_GROWTH = 10.0;
     public static final double REBIRTH_BONUS = 0.5;
 
-// GENERAL FUNCTIONS
+    // GENERAL FUNCTIONS
 
     public static int findFirstEmptyIndex(Object[] array){
         for(int i=0; i<array.length; i++){
@@ -40,7 +40,7 @@ public class Engine{
 
 
 
-// ------------------
+    // ------------------
 
     public static Player createPlayer(Upgrade[] upgrades){
         Player player = new Player();
@@ -126,12 +126,12 @@ public class Engine{
 
     public static boolean buyUpgrade(Player p, int index){
         if(index<p.upgrades.length-1
-        && index>=0
-        && p.thoughts >= upgradePrice(p, index)){
-           p.thoughts -= upgradePrice(p, index);
-           p.upgrades[index].level += 1;
-           return true;
-        }
+                && index>=0
+                && p.thoughts >= upgradePrice(p, index)){
+            p.thoughts -= upgradePrice(p, index);
+            p.upgrades[index].level += 1;
+            return true;
+                }
         return false;
     }
 
@@ -143,7 +143,7 @@ public class Engine{
         p.lastUpdateTime = now;
     }
 
-//Cards
+    //Cards
 
     public static boolean addCard(Player p, Card card){
         int index;
@@ -179,31 +179,30 @@ public class Engine{
     }
 
 
-public static boolean equipArtwork(Player p, int galleryIndex, int slot) {
-    if (p == null || p.gallery == null || p.inventory == null) {
-        return false;
+    public static boolean equipArtwork(Player p, int galleryIndex, int slot) {
+        if (p == null || p.gallery == null || p.inventory == null) {
+            return false;
+        }
+        if (!validIndex(p.gallery, galleryIndex) || !validIndex(p.inventory, slot)) {
+            return false;
+        }
+        Card inventoryCard = p.inventory[slot];
+        if (inventoryCard == null) {
+            return false;
+        }
+        Card galleryCard = p.gallery[galleryIndex];
+        if (galleryCard == inventoryCard) {
+            return false;
+        }
+        p.gallery[galleryIndex] = inventoryCard;
+        p.inventory[slot] = galleryCard;
+        if (galleryCard == null) {
+            p.galleryCount += 1;
+        }
+        compactArray(p.gallery);
+        compactArray(p.inventory);
+        return true;
     }
-    if (!validIndex(p.gallery, galleryIndex) || !validIndex(p.inventory, slot)) {
-        return false;
-    }
-    Card inventoryCard = p.inventory[slot];
-    if (inventoryCard == null) {
-        return false;
-    }
-    Card galleryCard = p.gallery[galleryIndex];
-    if (galleryCard == inventoryCard) {
-        return false;
-    }
-    p.gallery[galleryIndex] = inventoryCard;
-    p.inventory[slot] = galleryCard;
-    if (galleryCard == null) {
-        p.galleryCount += 1;
-    }
-    compactArray(p.gallery);
-    compactArray(p.inventory);
-    return true;
-}
-
 
 
 
