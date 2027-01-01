@@ -238,5 +238,18 @@ public class Engine{
         return BASE_REBIRTH_THRESHOLD * Math.pow(REBIRTH_GROWTH,p.rebirthCount);
     }
 
+    public static boolean rebirth(Player p){
+        if(p.thoughts < rebirthThreshold(p)){
+            return false;
+        }
+        p.thoughts = 0;
+        p.gold = 0;
+        for(int i = 0;i<p.upgrades.length;i++){
+            p.upgrades[i].level = 0;
+        }
+        p.rebirthCount += 1;
+        return true;
+    }
+
 
 }
