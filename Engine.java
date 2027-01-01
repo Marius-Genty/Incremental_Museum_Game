@@ -179,6 +179,8 @@ public class Engine{
     }
 
 
+
+
     public static boolean equipArtwork(Player p, int galleryIndex, int slot) {
         if (p == null || p.gallery == null || p.inventory == null) {
             return false;
@@ -186,25 +188,33 @@ public class Engine{
         if (!validIndex(p.gallery, galleryIndex) || !validIndex(p.inventory, slot)) {
             return false;
         }
-        Card inventoryCard = p.inventory[slot];
-        if (inventoryCard == null) {
-            return false;
-        }
         Card galleryCard = p.gallery[galleryIndex];
-        if (galleryCard == inventoryCard) {
+        if (galleryCard == null) {
             return false;
         }
-        p.gallery[galleryIndex] = inventoryCard;
+        Card inventoryCard = p.inventory[slot];
         p.inventory[slot] = galleryCard;
-        if (galleryCard == null) {
-            p.galleryCount += 1;
+        p.gallery[galleryIndex] = inventoryCard;
+        if (inventoryCard == null) {
+            p.galleryCount -= 1;
+            compactArray(p.gallery);
         }
-        compactArray(p.gallery);
-        compactArray(p.inventory);
         return true;
     }
 
 
+
+    public static boolean unequipArtwork(Player p, int slot){
+        if(!validIndex(p.inventory, slot) || p.inventory[slot] == null){
+            return false;
+        }
+        p.gallery[findFirstEmptyIndex(p.gallery)]=p.inventory[slot];
+        p.inventory[slot] = null;
+        p.galleryCount += 1;
+        compactArray(p.inventory);
+        return true;
+
+    }
 
 
 }
