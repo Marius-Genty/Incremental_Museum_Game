@@ -10,5 +10,5 @@ public class Player{
     public int pantheonCount;
     public int rebirthCount;
     public long lastUpdateTime;
-    }
 }
+
