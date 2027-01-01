@@ -234,5 +234,9 @@ public class Engine{
 
     }
 
+    public static double rebirthThreshold(Player p){
+        return BASE_REBIRTH_THRESHOLD * Math.pow(REBIRTH_GROWTH,p.rebirthCount);
+    }
+
 
 }
