@@ -26,14 +26,17 @@ public class Engine{
     }
 
     public static void compactArray(Object[] array){
+        if (array ==null){
+            return;
+        }
         int lastEmpty = 0;
-        Object temp;
         for(int current = 0;current<array.length;current++){
-            if(array[current] != null && lastEmpty<current){
-                temp = array[current];
-                array[current] = null;
-                array[lastEmpty] = temp;
-                lastEmpty += 1;
+            if(array[current] != null){
+                if(current!=lastEmpty){
+                    array[lastEmpty] = array[current];
+                    array[current] = null;
+                }
+                lastEmpty++;
             }
         }
     }
