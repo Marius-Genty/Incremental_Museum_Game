@@ -25,6 +25,19 @@ public class Engine{
         return true;
     }
 
+    public static void compactArray(Object[] array){
+        int lastEmpty = 0;
+        Object temp;
+        for(int current = 0;current<array.length;current++){
+            if(array[current] != null && lastEmpty<current){
+                temp = array[current];
+                array[current] = null;
+                array[lastEmpty] = temp;
+                lastEmpty += 1;
+            }
+        }
+    }
+
 
 
 // ------------------
@@ -165,17 +178,34 @@ public class Engine{
         return true;
     }
 
-    public static boolean equipArtwork(Player p, int galleryIndex, int slot){
-        if((!validIndex(p.gallery, galleryIndex)||!validIndex(p.inventory,slot))
-        && (p.gallery[galleryIndex]==null && p.inventory[slot]==null)){
-            return false;
-        }
-        Card temp = p.gallery[galleryIndex];
-        p.gallery[galleryIndex] = p.inventory[slot];
-        p.inventory[slot] = temp;
-        p.galleryCount -=1;
-        return true;
+
+public static boolean equipArtwork(Player p, int galleryIndex, int slot) {
+    if (p == null || p.gallery == null || p.inventory == null) {
+        return false;
     }
+    if (!validIndex(p.gallery, galleryIndex) || !validIndex(p.inventory, slot)) {
+        return false;
+    }
+    Card inventoryCard = p.inventory[slot];
+    if (inventoryCard == null) {
+        return false;
+    }
+    Card galleryCard = p.gallery[galleryIndex];
+    if (galleryCard == inventoryCard) {
+        return false;
+    }
+    p.gallery[galleryIndex] = inventoryCard;
+    p.inventory[slot] = galleryCard;
+    if (galleryCard == null) {
+        p.galleryCount += 1;
+    }
+    compactArray(p.gallery);
+    compactArray(p.inventory);
+    return true;
+}
+
+
+
 
 
 }
