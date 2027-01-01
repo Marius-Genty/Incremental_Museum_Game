@@ -216,5 +216,23 @@ public class Engine{
 
     }
 
+    public static boolean swapCharacter(Player p, int pantheonIndex, int characterSlot){
+        if(!validIndex(p.pantheon,pantheonIndex)
+        || !validIndex(p.character,characterSlot)
+        || p.pantheon[pantheonIndex] == null ){
+            return false;
+        }
+        Card pantheonCharacter = p.pantheon[pantheonIndex];
+        Card equippedCharacter = p.character[characterSlot];
+        p.pantheon[pantheonIndex] = equippedCharacter;
+        p.character[characterSlot] = pantheonCharacter;
+        if(equippedCharacter == null){
+            p.pantheonCount -=1;
+            compactArray(p.pantheon);
+        }
+        return true;
+
+    }
+
 
 }
