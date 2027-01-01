@@ -19,7 +19,7 @@ public class Engine{
     }
 
     public static boolean validIndex(Object[] array, int index){
-        if(index>array.length-1) || index<0){
+        if(index>array.length-1 || index<0){
             return false;
         }
         return true;
@@ -99,7 +99,7 @@ public class Engine{
     }
 
     public static double thoughtPerSecond(Player p){
-        return (double) thoughtPerSecond(p)/interval(p);
+        return (double) thoughtPerReflection(p)/interval(p);
     }
 
     public static double goldPerThought(Player p){
@@ -164,4 +164,6 @@ public class Engine{
         p.gold -= card.price;
         return true;
     }
+
+
 }
