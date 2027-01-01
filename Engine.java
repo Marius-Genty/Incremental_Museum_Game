@@ -165,5 +165,17 @@ public class Engine{
         return true;
     }
 
+    public static boolean equipArtwork(Player p, int galleryIndex, int slot){
+        if((!validIndex(p.gallery, galleryIndex)||!validIndex(p.inventory,slot))
+        && (p.gallery[galleryIndex]==null && p.inventory[slot]==null)){
+            return false;
+        }
+        Card temp = p.gallery[galleryIndex];
+        p.gallery[galleryIndex] = p.inventory[slot];
+        p.inventory[slot] = temp;
+        p.galleryCount -=1;
+        return true;
+    }
+
 
 }
